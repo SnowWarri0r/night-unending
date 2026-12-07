@@ -12,26 +12,257 @@
     <!-- the pixel face (src/game/font.css): asked for with the page, so the loading screen is in it early -->
     <link rel="preload" as="font" type="font/woff2" href="./assets/pixel12-Cet2fRq4.woff2" crossorigin />
     <title>尸城守夜</title>
-    <style>html,body{color:#d8e0ee;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;overscroll-behavior:none;background:#04060b;height:100%;margin:0;font:12px/1.35 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow:hidden}#app,canvas{width:100%;height:100%;display:block}.hud{pointer-events:none;white-space:pre;background:#04060bb8;border:1px solid #d8e0ee26;margin:0;padding:6px 8px;position:fixed;top:8px;left:8px}.bench-panel{background:#04060be0;border:1px solid #d8e0ee40;max-width:calc(100vw - 16px);padding:8px 10px;position:fixed;bottom:8px;right:8px;overflow-x:auto}.bench-panel h2{margin:0 0 6px;font-size:13px}.bench-panel table{border-collapse:collapse}.bench-panel td,.bench-panel th{text-align:right;border-bottom:1px solid #d8e0ee1f;padding:2px 8px}@media (max-height:520px),(max-width:600px){.hud,.bench-panel{font-size:9px;line-height:1.25}}#boot{z-index:50;font-family:var(--font,system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif);background:#04060b;flex-direction:column;justify-content:center;align-items:center;gap:14px;transition:opacity .4s;display:flex;position:fixed;top:0;bottom:0;left:0;right:0}#boot.gone{opacity:0;pointer-events:none}#boot h1{letter-spacing:12px;color:#e9dcc0;margin:0 0 6px;font-size:36px;font-weight:400}#boot .bar{background:#d8e0ee1f;width:min(280px,70vw);height:3px;position:relative;overflow:hidden}#boot .bar i{background:#ffd98a;width:0;transition:width .2s;position:absolute;top:0;bottom:0;left:0;right:auto}#boot.wait .bar i{width:30%;animation:1.2s ease-in-out infinite alternate boot-wait}@keyframes boot-wait{0%{left:0}to{left:70%}}#boot .say{color:#d8e0ee;font-size:12px}#boot .hint{color:#d8e0ee8c;font-size:12px}#boot button{font:inherit;color:#04060b;cursor:pointer;background:#ffd98a;border:0;padding:8px 22px;font-size:12px;display:none}#boot.failed button{display:block}#boot.failed .bar,#boot.failed .hint{display:none}@media (prefers-reduced-motion:reduce){#boot.wait .bar i{opacity:.4;width:100%;animation:none}}.fatal{color:#ff8a80;white-space:pre-wrap;margin:0;position:fixed;top:8px;bottom:8px;left:8px;right:8px}</style>
+    <style>html,body{color:#d8e0ee;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;overscroll-behavior:none;background:#04060b;height:100%;margin:0;font:12px/1.35 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow:hidden}#app,canvas{width:100%;height:100%;display:block}.hud{pointer-events:none;white-space:pre;background:#04060bb8;border:1px solid #d8e0ee26;margin:0;padding:6px 8px;position:fixed;top:8px;left:8px}.bench-panel{background:#04060be0;border:1px solid #d8e0ee40;max-width:calc(100vw - 16px);padding:8px 10px;position:fixed;bottom:8px;right:8px;overflow-x:auto}.bench-panel h2{margin:0 0 6px;font-size:13px}.bench-panel table{border-collapse:collapse}.bench-panel td,.bench-panel th{text-align:right;border-bottom:1px solid #d8e0ee1f;padding:2px 8px}@media (max-height:520px),(max-width:600px){.hud,.bench-panel{font-size:9px;line-height:1.25}}#boot{z-index:50;font-family:var(--font,system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif);background:#04060b;flex-direction:column;justify-content:center;align-items:center;gap:14px;transition:opacity .4s;display:flex;position:fixed;top:0;bottom:0;left:0;right:0}#boot.gone{opacity:0;pointer-events:none}#boot h1{letter-spacing:12px;color:#e9dcc0;margin:0 0 6px;font-size:36px;font-weight:400}#boot .bar{background:#d8e0ee1f;width:min(280px,70vw);height:3px;position:relative;overflow:hidden}#boot .bar i{background:#ffd98a;width:0;transition:width .2s;position:absolute;top:0;bottom:0;left:0;right:auto}#boot.wait .bar i{width:30%;animation:1.2s ease-in-out infinite alternate boot-wait}@keyframes boot-wait{0%{left:0}to{left:70%}}#boot>:not(canvas){position:relative}#boot canvas{touch-action:none;width:100%;height:100%;position:absolute;top:0;bottom:0;left:0;right:0}#boot .say{color:#d8e0ee;pointer-events:none;min-height:1.4em;font-size:12px}#boot .pct{color:#d8e0ee8c;pointer-events:none;font-size:12px}#boot h1,#boot .bar,#boot .hint{pointer-events:none}#boot .hint{color:#d8e0ee8c;font-size:12px}#boot button{font:inherit;color:#04060b;cursor:pointer;background:#ffd98a;border:0;padding:8px 22px;font-size:12px;display:none}#boot.failed button.again,#boot.ready button.go{display:block}#boot.ready .hint,#boot.ready .say,#boot.failed .bar,#boot.failed .pct,#boot.failed .hint{display:none}@media (prefers-reduced-motion:reduce){#boot.wait .bar i{opacity:.4;width:100%;animation:none}}.fatal{color:#ff8a80;white-space:pre-wrap;margin:0;position:fixed;top:8px;bottom:8px;left:8px;right:8px}</style>
     <link rel="stylesheet" crossorigin href="./assets/index-CUvzU0mI.css">
   </head>
   <body>
     <div id="app"></div>
     <div id="boot" class="wait" role="status" aria-live="polite">
+      <canvas aria-hidden="true"></canvas>
       <h1>尸城守夜</h1>
       <div class="bar"><i></i></div>
-      <div class="say">正在加载游戏…</div>
+      <div class="pct"></div>
+      <div class="say">正在把营地从地图上找出来…</div>
       <div class="hint">第一次打开会慢一些，之后会快很多</div>
-      <button type="button" onclick="location.reload()">重新加载</button>
+      <button type="button" class="go">进入游戏</button>
+      <button type="button" class="again" onclick="location.reload()">重新加载</button>
     </div>
     <script>
       // the words in the browser's language, before the game's own come
       if (!/^zh\b/i.test(navigator.language || '')) {
         var b = document.getElementById('boot');
-        b.querySelector('.say').textContent = 'Loading the game…';
+        b.querySelector('.say').textContent = 'Finding the camp on the map…';
         b.querySelector('.hint').textContent = 'The first visit is slower; after that it is quick';
-        b.querySelector('button').textContent = 'Try again';
+        b.querySelector('button.go').textContent = 'Play';
+        b.querySelector('button.again').textContent = 'Try again';
       }
+      // The loading screen's lines: one now and then from those it is given (src/boot.ts BOOT_LINES, by what is
+      // coming), never the same twice running; these while the game's code itself is coming.
+      (function () {
+        var zh = /^zh\b/i.test(navigator.language || '');
+        var pool = zh
+          ? ['正在把营地从地图上找出来…', '正在给手电筒换电池…', '正在加固营地的围墙…', '正在找车钥匙…', '正在叫醒守夜的人…']
+          : ['Finding the camp on the map…', 'Changing the torch batteries…', 'Shoring up the camp walls…', 'Looking for the car keys…', 'Waking whoever has the night watch…'];
+        var last = -1;
+        function say() {
+          var b = document.getElementById('boot');
+          if (!b || b.className.indexOf('failed') >= 0) return;
+          var k = Math.floor(Math.random() * pool.length);
+          if (pool.length > 1 && k === last) k = (k + 1) % pool.length;
+          last = k;
+          b.querySelector('.say').textContent = pool[k];
+        }
+        window.__nuSay = function (lines) {
+          if (!lines || !lines.length) return;
+          pool = lines;
+          last = -1;
+          say();
+        };
+        var t = setInterval(function () {
+          if (!document.getElementById('boot')) return clearInterval(t);
+          say();
+        }, 2800);
+      })();
+      // The loading screen's own game: zombies shamble in from both sides at the survivor in the middle; a tap at one
+      // shoots it down (a burst of goo, the count up). One that gets to the survivor knocks the run of kills back to
+      // nothing. Drawn by hand on a canvas (no art: it is up before any has come), written for any browser (no let,
+      // no arrows). Played or not is told to src/boot.ts (__nuBootGame), which then waits for the player to go in.
+      (function () {
+        var b = document.getElementById('boot');
+        var cv = b && b.querySelector('canvas');
+        var c = cv && cv.getContext && cv.getContext('2d');
+        if (!c) return;
+        var BEST = 'zombie3d.bootBest';
+        var best = 0;
+        try {
+          best = +localStorage.getItem(BEST) || 0;
+        } catch (x) {}
+        var W = 0, H = 0, S = 1, dpr = 1;
+        function size() {
+          dpr = Math.min(window.devicePixelRatio || 1, 2);
+          W = cv.clientWidth || innerWidth;
+          H = cv.clientHeight || innerHeight;
+          cv.width = Math.round(W * dpr);
+          cv.height = Math.round(H * dpr);
+          S = Math.max(1.3, Math.min(2.6, Math.min(W / 520, H / 270)));
+        }
+        size();
+        window.addEventListener('resize', size);
+        var zs = [], bits = [], shots = [];
+        var score = 0, run = 0, played = false, hurt = 0, shake = 0, t = 0, next = 1.2, stopped = false, prev = 0, pop = 0;
+        var ground = function () { return H * 0.86; };
+        function spawn() {
+          var left = Math.random() < 0.5;
+          var big = Math.random() < 0.12;
+          zs.push({ x: left ? -20 * S : W + 20 * S, dir: left ? 1 : -1, v: (0.07 + Math.random() * 0.05 + Math.min(t, 90) * 0.0012) * W * (big ? 0.6 : 1), ph: Math.random() * 6, big: big, hp: big ? 2 : 1, hit: 0 });
+        }
+        function px(x, y, w, h, col) {
+          c.fillStyle = col;
+          c.fillRect(Math.round(x), Math.round(y), Math.ceil(w), Math.ceil(h));
+        }
+        function zombie(z) {
+          var u = S * (z.big ? 1.45 : 1);
+          var g = ground();
+          var bob = Math.abs(Math.sin(z.ph * 2)) * 2 * u;
+          var x = z.x, y = g - bob;
+          var skin = z.hit > 0 ? '#e8f0d0' : '#6f7d5c', dark = z.hit > 0 ? '#c8d0b0' : '#46513b', cloth = '#3a3f4a';
+          var step = Math.sin(z.ph * 2) * 3 * u;
+          px(x - 5 * u + step, g - 8 * u, 4 * u, 8 * u, cloth); // legs
+          px(x + 1 * u - step, g - 8 * u, 4 * u, 8 * u, cloth);
+          px(x - 6 * u, y - 20 * u, 12 * u, 13 * u, '#4d5560'); // body
+          px(x - 6 * u + (z.dir > 0 ? 8 : -9) * u, y - 18 * u, 7 * u, 3 * u, skin); // arms out ahead
+          px(x - 6 * u + (z.dir > 0 ? 8 : -9) * u, y - 14 * u, 7 * u, 3 * u, dark);
+          px(x - 8 * u, y - 36 * u, 16 * u, 16 * u, skin); // the big head
+          px(x - 8 * u, y - 36 * u, 16 * u, 4 * u, dark);
+          var ex = x + (z.dir > 0 ? 1 : -6) * u;
+          px(ex, y - 28 * u, 2.5 * u, 2.5 * u, '#ff5a4a'); // eyes
+          px(ex + 4 * u, y - 28 * u, 2.5 * u, 2.5 * u, '#ff5a4a');
+        }
+        function survivor() {
+          var u = S, g = ground(), x = W / 2;
+          var glow = c.createRadialGradient(x, g - 20 * u, 4 * u, x, g - 20 * u, 130 * u);
+          glow.addColorStop(0, 'rgba(255,217,138,0.22)');
+          glow.addColorStop(1, 'rgba(255,217,138,0)');
+          c.fillStyle = glow;
+          c.fillRect(x - 140 * u, g - 160 * u, 280 * u, 170 * u);
+          var red = hurt > 0;
+          px(x - 4 * u, g - 8 * u, 3 * u, 8 * u, '#2a3a52');
+          px(x + 1 * u, g - 8 * u, 3 * u, 8 * u, '#2a3a52');
+          px(x - 6 * u, g - 20 * u, 12 * u, 13 * u, red ? '#c0392b' : '#b5523a');
+          px(x - 8 * u, g - 36 * u, 16 * u, 16 * u, red ? '#ffb0a0' : '#e8b58c');
+          px(x - 9 * u, g - 38 * u, 18 * u, 6 * u, '#c23b2a'); // the cap
+          px(x - 2 * u, g - 28 * u, 2 * u, 2.5 * u, '#1b1b1b');
+          px(x + 2 * u, g - 28 * u, 2 * u, 2.5 * u, '#1b1b1b');
+        }
+        function burst(x, y, n, col, u) {
+          for (var i = 0; i < n; i++) {
+            var a = Math.random() * Math.PI * 2, sp = (40 + Math.random() * 140) * u;
+            bits.push({ x: x, y: y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 80 * u, life: 0.5 + Math.random() * 0.4, col: col, s: (2 + Math.random() * 3) * u });
+          }
+        }
+        function tap(e) {
+          if (stopped) return;
+          var r = cv.getBoundingClientRect();
+          var x = e.clientX - r.left, y = e.clientY - r.top;
+          var g = ground(), bestD = 1e9, hit = null;
+          for (var i = 0; i < zs.length; i++) {
+            var z = zs[i], u = S * (z.big ? 1.45 : 1);
+            var dx = x - z.x, dy = y - (g - 18 * u);
+            var d = dx * dx + dy * dy;
+            if (d < bestD && Math.abs(dx) < 26 * u && Math.abs(dy) < 34 * u) { bestD = d; hit = z; }
+          }
+          played = true;
+          shots.push({ x: hit ? hit.x : x, y: hit ? g - 24 * S : y, life: 0.12 });
+          if (!hit) return burst(x, y, 4, 'rgba(216,224,238,0.6)', S * 0.6);
+          hit.hp--;
+          hit.hit = 0.08;
+          if (hit.hp > 0) return burst(hit.x, g - 24 * S, 5, '#9bb06a', S);
+          zs.splice(zs.indexOf(hit), 1);
+          burst(hit.x, g - 20 * S, hit.big ? 22 : 14, '#9bb06a', S);
+          burst(hit.x, g - 30 * S, 5, '#6f7d5c', S);
+          score++;
+          run++;
+          pop = 0.18;
+          shake = Math.max(shake, hit.big ? 6 : 3);
+          if (score > best) {
+            best = score;
+            try {
+              localStorage.setItem(BEST, String(best));
+            } catch (x) {}
+          }
+        }
+        cv.addEventListener('pointerdown', function (e) {
+          e.preventDefault();
+          tap(e);
+        });
+        function frame(now) {
+          if (stopped || !document.getElementById('boot')) return;
+          var dt = Math.min(0.05, prev ? (now - prev) / 1000 : 0);
+          prev = now;
+          t += dt;
+          next -= dt;
+          if (next <= 0 && zs.length < 14) {
+            spawn();
+            next = Math.max(0.45, 1.5 - t * 0.015) * (0.6 + Math.random() * 0.8);
+          }
+          var g = ground(), mid = W / 2;
+          for (var i = zs.length - 1; i >= 0; i--) {
+            var z = zs[i];
+            z.x += z.dir * z.v * dt * (0.7 + 0.3 * Math.abs(Math.sin(z.ph * 2)));
+            z.ph += dt * (z.big ? 3 : 5);
+            if (z.hit > 0) z.hit -= dt;
+            if (Math.abs(z.x - mid) < 12 * S) {
+              zs.splice(i, 1);
+              hurt = 0.35;
+              shake = 8;
+              run = 0;
+              burst(mid, g - 24 * S, 8, '#c0392b', S);
+            }
+          }
+          for (var k = bits.length - 1; k >= 0; k--) {
+            var p = bits[k];
+            p.vy += 420 * S * dt;
+            p.x += p.vx * dt;
+            p.y = Math.min(g, p.y + p.vy * dt);
+            p.life -= dt;
+            if (p.life <= 0) bits.splice(k, 1);
+          }
+          if (hurt > 0) hurt -= dt;
+          if (pop > 0) pop -= dt;
+          shake = Math.max(0, shake - dt * 30);
+          c.setTransform(dpr, 0, 0, dpr, 0, 0);
+          c.clearRect(0, 0, W, H);
+          var sx = shake ? (Math.random() - 0.5) * shake : 0, sy = shake ? (Math.random() - 0.5) * shake : 0;
+          c.setTransform(dpr, 0, 0, dpr, sx * dpr, sy * dpr);
+          px(-20, g, W + 40, H - g + 20, '#0b0f17'); // the street
+          px(-20, g, W + 40, 2 * S, '#161c28');
+          survivor();
+          for (var j = 0; j < zs.length; j++) zombie(zs[j]);
+          for (var q = shots.length - 1; q >= 0; q--) {
+            var sh = shots[q];
+            c.strokeStyle = 'rgba(255,243,214,' + Math.max(0, sh.life / 0.12) + ')';
+            c.lineWidth = 2 * S;
+            c.beginPath();
+            c.moveTo(mid + (sh.x > mid ? 8 : -8) * S, g - 18 * S);
+            c.lineTo(sh.x, sh.y);
+            c.stroke();
+            sh.life -= dt;
+            if (sh.life <= 0) shots.splice(q, 1);
+          }
+          for (var m = 0; m < bits.length; m++) px(bits[m].x, bits[m].y, bits[m].s, bits[m].s, bits[m].col);
+          // the first zombie ringed till the first tap: these are to be tapped
+          if (!played && zs.length) {
+            var f = zs[0], fr = (22 + Math.sin(t * 6) * 3) * S;
+            c.strokeStyle = 'rgba(255,217,138,0.8)';
+            c.lineWidth = 2 * S;
+            c.beginPath();
+            c.arc(f.x, g - 20 * S, fr, 0, Math.PI * 2);
+            c.stroke();
+          }
+          if (hurt > 0) {
+            c.setTransform(dpr, 0, 0, dpr, 0, 0);
+            c.fillStyle = 'rgba(192,57,43,' + hurt * 0.4 + ')';
+            c.fillRect(0, 0, W, H);
+          }
+          if (played) {
+            c.setTransform(dpr, 0, 0, dpr, 0, 0);
+            c.textAlign = 'right';
+            c.textBaseline = 'top';
+            c.fillStyle = '#e9dcc0';
+            c.font = Math.round((24 + (pop > 0 ? 8 * pop / 0.18 : 0)) * S) + 'px ' + (getComputedStyle(b).fontFamily || 'sans-serif');
+            c.fillText(String(score), W - 16 * S, 14 * S);
+            c.font = Math.round(12 * S) + 'px ' + (getComputedStyle(b).fontFamily || 'sans-serif');
+            c.fillStyle = 'rgba(216,224,238,0.55)';
+            c.fillText('★ ' + best + (run > 2 ? '   ×' + run : ''), W - 16 * S, 44 * S);
+          }
+          requestAnimationFrame(frame);
+        }
+        requestAnimationFrame(frame);
+        window.__nuBootGame = {
+          played: function () { return played; },
+          stop: function () { stopped = true; }
+        };
+      })();
       // A browser too old for the game's code (an old built-in kernel: some in-app browsers) never runs it, and the
       // play data never hears of it. Written for any browser (no let, no arrows): the page's errors before the game
       // runs, and if it has not begun (main.ts sets __nuRan) in a while, what this browser is, sent once, and the
@@ -66,7 +297,7 @@
             gl2 = !!document.createElement('canvas').getContext('webgl2');
           } catch (x) {}
           var d = { ua: navigator.userAgent, errs: errs, gl2: gl2, module: 'noModule' in document.createElement('script'), w: innerWidth, h: innerHeight };
-          var body = JSON.stringify({ a: anon, s: 'noboot-' + Date.now().toString(36) + Math.random().toString(36).slice(2), v: '0.7.12', b: '', ev: [{ t: 'noboot', at: Math.round(performance.now()), d: d }] });
+          var body = JSON.stringify({ a: anon, s: 'noboot-' + Date.now().toString(36) + Math.random().toString(36).slice(2), v: '0.7.13', b: '', ev: [{ t: 'noboot', at: Math.round(performance.now()), d: d }] });
           try {
             if (navigator.sendBeacon) navigator.sendBeacon(url, body);
             else {
@@ -82,7 +313,7 @@
     </script>
   <script>
 (function () {
-  var urls = ["./assets/index-BkFChDLC.js","./assets/prebuild-Cz6NGAVF.js","./assets/blocks-BN7mUXoj.js","./assets/three.module-1rMNGdh0.js","./assets/_virtual_prebuild-CCX4qdEj.js","./assets/apron-DHGw6wei.js"], total = 2494133, got = 0, gone = false, last = Date.now();
+  var urls = ["./assets/index-CpLFLw7e.js","./assets/prebuild-Cz6NGAVF.js","./assets/blocks-BN7mUXoj.js","./assets/three.module-1rMNGdh0.js","./assets/_virtual_prebuild-0RX7osGt.js","./assets/apron-DHGw6wei.js"], total = 2496148, got = 0, gone = false, last = Date.now();
   var b = document.getElementById('boot'), zh = /^zh\b/i.test(navigator.language || '');
   var share = (window.__nuCodeShare = 0.25);
   function show() {
