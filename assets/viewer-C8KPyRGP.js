@@ -1,4 +1,4 @@
-import{Ft as e,L as t,Nt as n,Qt as r,R as i,Rt as a,T as o,en as s,nr as c,ot as l,rr as u,wr as d,zt as f}from"./blocks-BN7mUXoj.js";import{t as p}from"./three.module-1rMNGdh0.js";import{o as m}from"./index-HyyDqwNb.js";import{c as h,i as g,l as _,o as v,s as y,t as b,u as x}from"./horde3d-CLH_rXVU.js";var S=.012,C=[`top`,`shoulder`,`orbit`];function w(e,t){return new u({uniforms:{uDark:{value:e[0]},uMid:{value:e[1]},uLight:{value:e[2]},uLightDir:{value:v},uBands:{value:g},uFlat:{value:+!!t}},vertexShader:`
+import{Ft as e,L as t,Nt as n,Qt as r,R as i,Rt as a,T as o,en as s,nr as c,ot as l,rr as u,wr as d,zt as f}from"./blocks-BN7mUXoj.js";import{t as p}from"./three.module-1rMNGdh0.js";import{o as m}from"./index-DkBCyLH_.js";import{c as h,i as g,l as _,o as v,s as y,t as b,u as x}from"./horde3d-CqO9Q_Aa.js";var S=.012,C=[`top`,`shoulder`,`orbit`];function w(e,t){return new u({uniforms:{uDark:{value:e[0]},uMid:{value:e[1]},uLight:{value:e[2]},uLightDir:{value:v},uBands:{value:g},uFlat:{value:+!!t}},vertexShader:`
       varying vec3 vN;
       void main() {
         vN = normalize(normalMatrix * normal); // the camera's space, as the sprites are lit
