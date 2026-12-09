@@ -64,9 +64,9 @@
         }, 2800);
       })();
       // The loading screen's own game: zombies shamble in from both sides at the survivor in the middle; a tap at one
-      // shoots it down (a burst of goo, the count up). One that gets to the survivor knocks the run of kills back to
-      // nothing. Drawn by hand on a canvas (no art: it is up before any has come), written for any browser (no let,
-      // no arrows). Played or not is told to src/boot.ts (__nuBootGame), which then waits for the player to go in.
+      // shoots it down (a burst of goo, the count up). One that gets to the survivor ends it: the street cleared, the
+      // count back to nothing, from the start again (the best kept). Drawn by hand on a canvas (no art: it is up
+      // before any has come), written for any browser (no let, no arrows). Played or not is told to src/boot.ts (__nuBootGame), which then waits for the player to go in.
       (function () {
         var b = document.getElementById('boot');
         var cv = b && b.querySelector('canvas');
@@ -91,6 +91,79 @@
         var zs = [], bits = [], shots = [];
         var score = 0, run = 0, played = false, hurt = 0, shake = 0, t = 0, next = 1.2, stopped = false, prev = 0, pop = 0;
         var ground = function () { return H * 0.86; };
+        // Its sounds, made on the spot (no files: nothing is to be fetched while the game is): the shot, a big one
+        // hit, the splat of one down (a little higher the longer the run of kills), and one getting to the survivor.
+        // The sound's volume as the settings have it (0: none); begun at the first tap, the gesture a browser lets
+        // sound start from; closed when the game stops, the game's own sound to come.
+        var ac = null, out = null, noise = null, vol = 0.8;
+        try {
+          var st = JSON.parse(localStorage.getItem('zombie3d.settings') || '{}');
+          if (typeof st.volume === 'number') vol = Math.max(0, Math.min(1, st.volume));
+        } catch (x) {}
+        function sound() {
+          if (ac || !vol) return ac;
+          var AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return null;
+          try {
+            ac = new AC();
+            out = ac.createGain();
+            out.gain.value = 0.55 * vol;
+            out.connect(ac.destination);
+            noise = ac.createBuffer(1, Math.round(ac.sampleRate * 0.5), ac.sampleRate);
+            var d = noise.getChannelData(0);
+            for (var i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+          } catch (x) {
+            ac = null;
+          }
+          return ac;
+        }
+        // a burst of noise through a filter, `len` s, its level falling from `amp`
+        function hiss(type, f0, f1, q, amp, len, at) {
+          var n = ac.createBufferSource(), fl = ac.createBiquadFilter(), g = ac.createGain();
+          n.buffer = noise;
+          fl.type = type;
+          fl.Q.value = q;
+          fl.frequency.setValueAtTime(f0, at);
+          fl.frequency.exponentialRampToValueAtTime(f1, at + len);
+          g.gain.setValueAtTime(amp, at);
+          g.gain.exponentialRampToValueAtTime(0.001, at + len);
+          n.connect(fl);
+          fl.connect(g);
+          g.connect(out);
+          n.start(at, Math.random() * 0.3);
+          n.stop(at + len + 0.02);
+        }
+        // a tone falling from `f0` to `f1` Hz over `len` s
+        function tone(type, f0, f1, amp, len, at) {
+          var o = ac.createOscillator(), g = ac.createGain();
+          o.type = type;
+          o.frequency.setValueAtTime(f0, at);
+          o.frequency.exponentialRampToValueAtTime(f1, at + len);
+          g.gain.setValueAtTime(amp, at);
+          g.gain.exponentialRampToValueAtTime(0.001, at + len);
+          o.connect(g);
+          g.connect(out);
+          o.start(at);
+          o.stop(at + len + 0.02);
+        }
+        function sfx(what, k) {
+          if (!sound()) return;
+          if (ac.state !== 'running' && ac.resume) ac.resume();
+          var at = ac.currentTime + 0.005, up = Math.pow(2, Math.min(k || 0, 8) / 24);
+          if (what === 'shot') {
+            hiss('bandpass', 2600, 700, 0.8, 0.9, 0.09, at);
+            tone('triangle', 170, 55, 0.5, 0.08, at);
+          } else if (what === 'thud') {
+            tone('sine', 130, 70, 0.6, 0.09, at);
+            hiss('lowpass', 900, 300, 1, 0.35, 0.07, at);
+          } else if (what === 'splat') {
+            hiss('lowpass', 1800 * up, 220, 1.5, 0.8, 0.22, at + 0.02);
+            tone('sine', 240 * up, 60, 0.45, 0.16, at + 0.02);
+          } else if (what === 'hurt') {
+            tone('square', 110, 48, 0.28, 0.3, at);
+            hiss('lowpass', 600, 120, 1, 0.6, 0.25, at);
+          }
+        }
         function spawn() {
           var left = Math.random() < 0.5;
           var big = Math.random() < 0.12;
@@ -152,16 +225,21 @@
             if (d < bestD && Math.abs(dx) < 26 * u && Math.abs(dy) < 34 * u) { bestD = d; hit = z; }
           }
           played = true;
+          sfx('shot');
           shots.push({ x: hit ? hit.x : x, y: hit ? g - 24 * S : y, life: 0.12 });
           if (!hit) return burst(x, y, 4, 'rgba(216,224,238,0.6)', S * 0.6);
           hit.hp--;
           hit.hit = 0.08;
-          if (hit.hp > 0) return burst(hit.x, g - 24 * S, 5, '#9bb06a', S);
+          if (hit.hp > 0) {
+            sfx('thud');
+            return burst(hit.x, g - 24 * S, 5, '#9bb06a', S);
+          }
           zs.splice(zs.indexOf(hit), 1);
           burst(hit.x, g - 20 * S, hit.big ? 22 : 14, '#9bb06a', S);
           burst(hit.x, g - 30 * S, 5, '#6f7d5c', S);
           score++;
           run++;
+          sfx('splat', run);
           pop = 0.18;
           shake = Math.max(shake, hit.big ? 6 : 3);
           if (score > best) {
@@ -192,11 +270,19 @@
             z.ph += dt * (z.big ? 3 : 5);
             if (z.hit > 0) z.hit -= dt;
             if (Math.abs(z.x - mid) < 12 * S) {
-              zs.splice(i, 1);
-              hurt = 0.35;
-              shake = 8;
+              // got to the survivor: over, from the start again (the best kept): every one on the street gone, the
+              // count back to nothing, the zombies as slow as at first, a moment's quiet before the next comes
+              for (var o = 0; o < zs.length; o++) burst(zs[o].x, g - 20 * S, 6, '#6f7d5c', S);
+              zs.length = 0;
+              hurt = 0.6;
+              shake = 10;
+              score = 0;
               run = 0;
-              burst(mid, g - 24 * S, 8, '#c0392b', S);
+              t = 0;
+              next = 1.6;
+              if (played) sfx('hurt');
+              burst(mid, g - 24 * S, 14, '#c0392b', S);
+              break;
             }
           }
           for (var k = bits.length - 1; k >= 0; k--) {
@@ -260,7 +346,11 @@
         requestAnimationFrame(frame);
         window.__nuBootGame = {
           played: function () { return played; },
-          stop: function () { stopped = true; }
+          stop: function () {
+            stopped = true;
+            if (ac && ac.close) ac.close();
+            ac = null;
+          }
         };
       })();
       // A browser too old for the game's code (an old built-in kernel: some in-app browsers) never runs it, and the
@@ -297,7 +387,7 @@
             gl2 = !!document.createElement('canvas').getContext('webgl2');
           } catch (x) {}
           var d = { ua: navigator.userAgent, errs: errs, gl2: gl2, module: 'noModule' in document.createElement('script'), w: innerWidth, h: innerHeight };
-          var body = JSON.stringify({ a: anon, s: 'noboot-' + Date.now().toString(36) + Math.random().toString(36).slice(2), v: '0.7.18', b: '', ev: [{ t: 'noboot', at: Math.round(performance.now()), d: d }] });
+          var body = JSON.stringify({ a: anon, s: 'noboot-' + Date.now().toString(36) + Math.random().toString(36).slice(2), v: '0.7.19', b: '', ev: [{ t: 'noboot', at: Math.round(performance.now()), d: d }] });
           try {
             if (navigator.sendBeacon) navigator.sendBeacon(url, body);
             else {
@@ -313,7 +403,7 @@
     </script>
   <script>
 (function () {
-  var urls = ["./assets/index-Bp3WfMrh.js","./assets/prebuild-Cz6NGAVF.js","./assets/blocks-BN7mUXoj.js","./assets/three.module-1rMNGdh0.js","./assets/_virtual_prebuild-gkSsxp1p.js","./assets/apron-DHGw6wei.js"], total = 2499941, got = 0, gone = false, last = Date.now();
+  var urls = ["./assets/index-DMqEL5Z9.js","./assets/prebuild-CQ7dS0k4.js","./assets/blocks-BN7mUXoj.js","./assets/three.module-1rMNGdh0.js","./assets/_virtual_prebuild-yhSAHKi_.js","./assets/apron-Bn4TdtVe.js"], total = 2505911, got = 0, gone = false, last = Date.now();
   var b = document.getElementById('boot'), zh = /^zh\b/i.test(navigator.language || '');
   var share = (window.__nuCodeShare = 0.25);
   function show() {
