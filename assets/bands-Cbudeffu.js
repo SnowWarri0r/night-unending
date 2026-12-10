@@ -1,0 +1,1 @@
+import{Fd as e,Pd as t,Tl as n,yc as r}from"./prebuild-CMR0GMM5.js";var i=new e(-.6,.55,.58).normalize(),a=new t(.3,.76),o=.2;function s(e){let t=new r;return typeof e==`number`?t.setHex(e,n):t.setStyle(e,n)}export{s as i,o as n,i as r,a as t};
