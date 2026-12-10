@@ -1,0 +1,1 @@
+import{$r as e,R as t,Wt as n,ei as r}from"./blocks-DTzJMS42.js";var i=new r(-.6,.55,.58).normalize(),a=new e(.3,.76),o=.2;function s(e){let r=new t;return typeof e==`number`?r.setHex(e,n):r.setStyle(e,n)}export{s as i,o as n,i as r,a as t};
