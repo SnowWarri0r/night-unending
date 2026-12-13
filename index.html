@@ -387,7 +387,7 @@
             gl2 = !!document.createElement('canvas').getContext('webgl2');
           } catch (x) {}
           var d = { ua: navigator.userAgent, errs: errs, gl2: gl2, module: 'noModule' in document.createElement('script'), w: innerWidth, h: innerHeight };
-          var body = JSON.stringify({ a: anon, s: 'noboot-' + Date.now().toString(36) + Math.random().toString(36).slice(2), v: '0.7.41', b: '', ev: [{ t: 'noboot', at: Math.round(performance.now()), d: d }] });
+          var body = JSON.stringify({ a: anon, s: 'noboot-' + Date.now().toString(36) + Math.random().toString(36).slice(2), v: '0.7.42', b: '', ev: [{ t: 'noboot', at: Math.round(performance.now()), d: d }] });
           try {
             if (navigator.sendBeacon) navigator.sendBeacon(url, body);
             else {
@@ -403,7 +403,7 @@
     </script>
   <script>
 (function () {
-  var urls = ["./assets/index-COIRGaX9.js","./assets/prebuild-cgow1wbJ.js","./assets/three.module-F7JL1hCF.js","./assets/_virtual_prebuild-DvRzoLvK.js","./assets/apron-DokQBHYa.js"], total = 2761305, got = 0, gone = false, last = Date.now();
+  var urls = ["./assets/index-NkA3BfyY.js","./assets/prebuild-oHF8V_W6.js","./assets/three.module-Dyo6iJXt.js","./assets/_virtual_prebuild-D1E1R4ld.js","./assets/apron-x_I6elS8.js"], total = 2762833, got = 0, gone = false, last = Date.now();
   var b = document.getElementById('boot'), zh = /^zh\b/i.test(navigator.language || '');
   var share = (window.__nuCodeShare = 0.25);
   function show() {
