@@ -1,1 +1,0 @@
-import{Hd as e,Ml as t,Vd as n,wc as r}from"./prebuild-C2pEfT2_.js";var i=new e(-.6,.55,.58).normalize(),a=new n(.3,.76),o=.2;function s(e){let n=new r;return typeof e==`number`?n.setHex(e,t):n.setStyle(e,t)}export{s as i,o as n,i as r,a as t};
