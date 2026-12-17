@@ -1,1 +1,0 @@
-import{Dc as e,Fl as t,Gd as n,Wd as r}from"./prebuild-oHF8V_W6.js";var i=new n(-.6,.55,.58).normalize(),a=new r(.3,.76),o=.2;function s(n){let r=new e;return typeof n==`number`?r.setHex(n,t):r.setStyle(n,t)}export{s as i,o as n,i as r,a as t};
