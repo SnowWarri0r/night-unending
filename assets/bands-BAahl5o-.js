@@ -1,1 +1,0 @@
-import{Gl as e,Ic as t,af as n,if as r}from"./prebuild-DKztXAYF.js";var i=new n(-.6,.55,.58).normalize(),a=new r(.3,.76),o=.2;function s(n){let r=new t;return typeof n==`number`?r.setHex(n,e):r.setStyle(n,e)}export{s as i,o as n,i as r,a as t};
