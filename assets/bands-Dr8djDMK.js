@@ -1,1 +1,0 @@
-import{Xc as e,hf as t,iu as n,mf as r}from"./prebuild-BqmLUyEC.js";var i=new t(-.6,.55,.58).normalize(),a=new r(.3,.76),o=.2;function s(t){let r=new e;return typeof t==`number`?r.setHex(t,n):r.setStyle(t,n)}export{s as i,o as n,i as r,a as t};
