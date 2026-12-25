@@ -2,6 +2,58 @@ var e=`# The update notes players read (the main menu's Updates), one block on t
 # Only what a player sees or can use: what can be done now, what used to be broken. No code, no figures of ours.
 # ## version | date | title, then + new, * better, - fixed
 # Append " || " and a touch version where the controls differ.
+## 0.7.78 | 2026-12-25 | Wake up loaded
++ When you wake after going down, the guns you carry are fully loaded. Your pack still lies where you fell.
++ When a car you upgraded blows up, half the upgrade materials and parts drop by the wreck.
+- A car you drove off left behind a trunk you could not see but could still search.
+- Drive a car far off and park it, and its trunk could not be searched.
+## 0.7.77 | 2026-12-25 | Drag to change guns
++ Drag a gun off the rack into your pack, or onto your gear to swap it for the one you carry.
++ You can drag things on a phone too: hold one until it lifts, then drag. Buying and selling works the same way.
++ By the camp store, pick a gun you carry and put it straight into your pack.
+- After loading a save, the zombies around someone calling for help were gone.
+- The fight in the main menu could still be heard while a game was loading.
+- Your hands shook when you searched right up against a cupboard or crate.
+- Losing the connection while joining a friend left you stuck on the loading screen.
+## 0.7.76 | 2026-12-25 | Hear them, find your friends
++ A friend or companion who is down has a red outline you can see through walls.
++ Zombies nearby have footsteps now, so you can hear which side they are on.
++ Melee weapons have a new look, and each one swings its own way.
+* F only uses what is in front of you. || The use button only works on what is in front of you.
+* One barricade is always 1 metre wide: two for a door, three for a wide gap. Each costs half as much, and old saves get twice as many.
+* Changing guns or swinging a weapon no longer makes the game hitch.
+* Zombies can no longer see you through walls and shut doors, and noise does not carry far through walls.
+* In co-op, if the host goes to another page, the game may pause and tell everyone it is waiting for the host.
+- Zombies could walk through fridges and cupboards.
+## 0.7.75 | 2026-12-24 | Belts and co-op
+* A belt now says how many more things you can carry on you.
+- A belt in the pack could not be put on.
+- Reloading or closing the page in co-op kept your place taken, so nobody could get in.
+## 0.7.74 | 2026-12-24 | Co-op fixes
+* If your co-op connection breaks, the game switches to another one within seconds.
+- Players who joined saw the wrong ammo count after changing guns.
+- Players who joined ran into a car that had already driven off or blown up.
+- The whole team was sent home even after someone got back up.
+- Pings and marks did nothing far from home on the big map.
+- You could get stuck in a wall at dawn or just after joining.
+## 0.7.73 | 2026-12-24 | Smoother co-op
+* Co-op runs smoother: zombies and friends no longer stop and skip as they walk.
+* Breaking a door or putting up a wall in co-op no longer makes everyone stutter.
+* Drop out of co-op and you are back in the same run soon after your network returns.
+* Nights are lighter on the graphics card, and phones use less memory.
+- Zombies kept beating on a parked turret car until it was gone. With you nearby, they go for you first.
+## 0.7.72 | 2026-12-24 | Make your own survivor
++ “Your look” in the main menu: face, hair, beard, skin and clothes. Set it once and it is yours in every run.
++ Police cars have a siren. Press T to turn it on or off. Zombies come to the noise. || Police cars have a siren. Tap “Siren” to turn it on or off. Zombies come to the noise.
++ Turrets aim up and down now, so they hit zombies on roofs and climbing walls.
++ Cars have brake lights and turn signals. Street lamps fall over when hit.
+* Call the rescue from the radio in your yard, not the workbench.
+* Zombies sound different hitting wood, glass, steel and cars.
+* You open the door and sit down when you get in a car.
+* Steel barricades have a gap to shoot through.
+- A turret on a car shot through that car, and its barrel went into the cab.
+- Zombies walked straight through the rescue helicopter.
+- Zombies kept hitting the spot after the helicopter had taken you away.
 ## 0.7.71 | 2026-12-23 | Pack and colours fixed
 * The help is rewritten: shorter and clearer.
 - With the pack open, the car boot or camp store beside it was cut off on the right.
