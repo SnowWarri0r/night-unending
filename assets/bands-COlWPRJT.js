@@ -1,1 +1,0 @@
-import{Mc as e,Vl as t,ef as n,tf as r}from"./prebuild-x527VEbh.js";var i=new r(-.6,.55,.58).normalize(),a=new n(.3,.76),o=.2;function s(n){let r=new e;return typeof n==`number`?r.setHex(n,t):r.setStyle(n,t)}export{s as i,o as n,i as r,a as t};
