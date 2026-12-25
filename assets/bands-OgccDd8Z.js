@@ -1,1 +1,0 @@
-import{Qc as e,_f as t,gf as n,ou as r}from"./prebuild-C5xX4C6f.js";var i=new t(-.6,.55,.58).normalize(),a=new n(.3,.76),o=.2;function s(t){let n=new e;return typeof t==`number`?n.setHex(t,r):n.setStyle(t,r)}export{s as i,o as n,i as r,a as t};
