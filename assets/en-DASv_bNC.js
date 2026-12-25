@@ -2,18 +2,69 @@ var e=`# The update notes players read (the main menu's Updates), one block on t
 # Only what a player sees or can use: what can be done now, what used to be broken. No code, no figures of ours.
 # ## version | date | title, then + new, * better, - fixed
 # Append " || " and a touch version where the controls differ.
+## 0.7.77 | 2026-12-25 | Drag to change guns
++ Drag a gun off the rack into your pack, or onto your gear to swap it for the one you carry.
++ You can drag things on a phone too: hold one until it lifts, then drag. Buying and selling works the same way.
++ By the camp store, pick a gun you carry and put it straight into your pack.
+- After loading a save, the zombies around someone calling for help were gone.
+- The fight in the main menu could still be heard while a game was loading.
+- Your hands shook when you searched right up against a cupboard or crate.
+- Losing the connection while joining a friend left you stuck on the loading screen.
+## 0.7.76 | 2026-12-25 | Hear them, find your friends
++ A friend or companion who is down has a red outline you can see through walls.
++ Zombies nearby have footsteps now, so you can hear which side they are on.
++ Melee weapons have a new look, and each one swings its own way.
+* F only uses what is in front of you. || The use button only works on what is in front of you.
+* One barricade is always 1 metre wide: two for a door, three for a wide gap. Each costs half as much, and old saves get twice as many.
+* Changing guns or swinging a weapon no longer makes the game hitch.
+* Zombies can no longer see you through walls and shut doors, and noise does not carry far through walls.
+* In co-op, if the host goes to another page, the game may pause and tell everyone it is waiting for the host.
+- Zombies could walk through fridges and cupboards.
+## 0.7.75 | 2026-12-24 | Belts and co-op
+* A belt now says how many more things you can carry on you.
+- A belt in the pack could not be put on.
+- Reloading or closing the page in co-op kept your place taken, so nobody could get in.
+## 0.7.74 | 2026-12-24 | Co-op fixes
+* If your co-op connection breaks, the game switches to another one within seconds.
+- Players who joined saw the wrong ammo count after changing guns.
+- Players who joined ran into a car that had already driven off or blown up.
+- The whole team was sent home even after someone got back up.
+- Pings and marks did nothing far from home on the big map.
+- You could get stuck in a wall at dawn or just after joining.
+## 0.7.73 | 2026-12-24 | Smoother co-op
+* Co-op runs smoother: zombies and friends no longer stop and skip as they walk.
+* Breaking a door or putting up a wall in co-op no longer makes everyone stutter.
+* Drop out of co-op and you are back in the same run soon after your network returns.
+* Nights are lighter on the graphics card, and phones use less memory.
+- Zombies kept beating on a parked turret car until it was gone. With you nearby, they go for you first.
+## 0.7.72 | 2026-12-24 | Make your own survivor
++ “Your look” in the main menu: face, hair, beard, skin and clothes. Set it once and it is yours in every run.
++ Police cars have a siren. Press T to turn it on or off. Zombies come to the noise. || Police cars have a siren. Tap “Siren” to turn it on or off. Zombies come to the noise.
++ Turrets aim up and down now, so they hit zombies on roofs and climbing walls.
++ Cars have brake lights and turn signals. Street lamps fall over when hit.
+* Call the rescue from the radio in your yard, not the workbench.
+* Zombies sound different hitting wood, glass, steel and cars.
+* You open the door and sit down when you get in a car.
+* Steel barricades have a gap to shoot through.
+- A turret on a car shot through that car, and its barrel went into the cab.
+- Zombies walked straight through the rescue helicopter.
+- Zombies kept hitting the spot after the helicopter had taken you away.
+## 0.7.71 | 2026-12-23 | Pack and colours fixed
+* The help is rewritten: shorter and clearer.
+- With the pack open, the car boot or camp store beside it was cut off on the right.
+- On phones, picking new colours at the start did not show on the characters.
 ## 0.7.70 | 2026-12-23 | Build a war car
-+ Things go on cars: turrets, storage boxes, steel plates, spikes and searchlights. Hold one, point at the car, put it there. The turret fires wherever you drive.
-+ Steel plates take the blows on their side, spikes on the nose hit harder, boxes add room to the boot. More weight means a slower, thirstier car.
-+ The camp's garage fits ram bars, armour plates and wheel spikes, three levels each.
-+ The main menu has Updates: what changed in every version.
-+ In co-op, a friend who is down has a mark overhead, or at the screen's edge when out of view.
-* Reconnecting in co-op, nothing can hurt you until you are fully in, and for a moment after.
-* In new runs the merchant is across the road from the clinic.
-* Running zombies over wears a car out faster. Fit it out first if you mean to plough through.
-* Low quality asks less of phones.
-- Out at night with a companion, zombies went only for you and ignored them.
-- Carrying a lot, leaving and coming back overfilled the store and left the rest on the ground.
++ Turrets, storage boxes, steel plates, spikes and searchlights go on cars. Hold one, point at the car, put it down.
++ The turret fires as you drive, the plates take the hits. More weight, slower car.
++ The camp garage fits ram bars, armour plates and wheel spikes.
++ The main menu shows what changed in every version.
++ In co-op, a downed friend has a mark overhead, or at the screen's edge when out of view.
+* Reconnect in co-op and nothing can hurt you for a moment.
+* In new runs the merchant is across from the clinic.
+* Running zombies over hurts the car more.
+* Low quality is lighter again, for phones.
+- Out at night with a companion, zombies only chased you.
+- Carry too much, reload, and it ended up on the ground.
 ## 0.7.69 | 2026-12-23 | Automatic turrets
 + Spare guns can stand guard: make a turret stand at the workbench, put it down, press F to mount a gun, then F again to load. Press B to take the gun back. || Build a stand at the workbench and place it. Tap “Mount gun”, then “Load”. Tap “Take gun” to get it back.
 + You can place up to 8 turrets. Each fires at zombies in a forward arc. Green: on guard. Amber: nearly out. Red: empty or the gun is worn out.
