@@ -1,0 +1,24 @@
+Copyright (c) 2026 SnowWarri0r. All Rights Reserved.
+
+PROPRIETARY LICENSE — NIGHT UNENDING (尸城守夜)
+
+All source code, compiled JavaScript bundles, WebGL/WebGPU shaders, 3D models,
+textures, sprites, audio, text, game design, and other assets in this repository
+and hosted on GitHub Pages are the exclusive intellectual property of SnowWarri0r
+(except third-party open-source libraries such as Three.js and fflate, which
+remain subject to their respective licenses).
+
+Permission is granted solely to play the game as hosted through a web browser.
+Without prior written permission from the copyright holder, you may NOT:
+
+  1. Copy, reproduce, clone, fork for redistribution, or republish any part of
+     this game or its assets;
+  2. Reverse engineer, decompile, disassemble, deobfuscate, or attempt to
+     reconstruct source code, algorithms, or shaders from the compiled bundles;
+  3. Create derivative works, reskins, or competing games based on this code
+     or assets;
+  4. Use automated tools, scrapers, or AI / LLM assistants to analyze,
+     deobfuscate, extract, clone, or train/fine-tune models on any code or
+     assets in this repository or website.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND.
