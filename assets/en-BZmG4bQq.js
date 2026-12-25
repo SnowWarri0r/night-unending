@@ -2,6 +2,43 @@ var e=`# The update notes players read (the main menu's Updates), one block on t
 # Only what a player sees or can use: what can be done now, what used to be broken. No code, no figures of ours.
 # ## version | date | title, then + new, * better, - fixed
 # Append " || " and a touch version where the controls differ.
+## 0.7.83 | 2026-12-25 | A new opening, a bigger store
++ The opening is new. You see how you went down, who saved you, and what to do next.
++ The first time you meet things like a rescue, a night watch or a car, a card tells you what to do. Read them again in the help, under How it works.
++ Your car can knock over more things: bins, drums, benches, fences and hedges.
+* The store starts with 60 slots and grows to 180. Medicine, food and rounds take far fewer of them.
+* Armour no longer vanishes when it breaks. Mend it at the workbench.
+* The workbench has a new layout, with armour and gun repairs first.
+* The sniper rifle hits harder, and one shot goes through more zombies.
+* What you owe the doctor is no longer taken from your cash. Pay her at the clinic when you like. She has no new jobs for you until you do.
+* The end-of-run screen has a new layout. On a phone it all fits without scrolling.
+## 0.7.82 | 2026-12-25 | Easier picks on phones
+* On a phone, when you find a pick of three, each one's name and effect now show at once. No need to press and hold first.
+## 0.7.81 | 2026-12-25 | The game opens again
+- Saving with a companion holding certain guns could keep the game from opening. Fixed. Your saves are still there.
+* On an older computer that runs slowly, the game now keeps lowering the quality until it helps.
+* The words, sounds and buzz for kills in a row are gone.
+## 0.7.80 | 2026-12-25 | Companions get back up
++ A companion who goes down gets up alone after 20 seconds, if no zombies are near. You can still help them up.
+* Only the second time in a day keeps them down till dawn. Once up, they stand guard again that night.
+* The picture no longer stops for a moment when the game lowers its quality by itself.
+* The picture is smoother in town and when a big crowd is around you.
+## 0.7.79 | 2026-12-25 | Freeze near cars fixed
+- In the last version the picture froze when you came near some cars.
+- In the last version some boxes could not be searched.
+## 0.7.78 | 2026-12-25 | Wake up loaded
++ When you wake after going down, the guns you carry are fully loaded. Your pack still lies where you fell.
++ When a car you upgraded blows up, half the upgrade materials and parts drop by the wreck.
+- A car you drove off left behind a trunk you could not see but could still search.
+- Drive a car far off and park it, and its trunk could not be searched.
+## 0.7.77 | 2026-12-25 | Drag to change guns
++ Drag a gun off the rack into your pack, or onto your gear to swap it for the one you carry.
++ You can drag things on a phone too: hold one until it lifts, then drag. Buying and selling works the same way.
++ By the camp store, pick a gun you carry and put it straight into your pack.
+- After loading a save, the zombies around someone calling for help were gone.
+- The fight in the main menu could still be heard while a game was loading.
+- Your hands shook when you searched right up against a cupboard or crate.
+- Losing the connection while joining a friend left you stuck on the loading screen.
 ## 0.7.76 | 2026-12-25 | Hear them, find your friends
 + A friend or companion who is down has a red outline you can see through walls.
 + Zombies nearby have footsteps now, so you can hear which side they are on.
