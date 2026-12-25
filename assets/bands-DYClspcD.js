@@ -1,0 +1,1 @@
+import{bi as e,ln as t,tt as n,yi as r}from"./voxels-BQn2OZ4k.js";var i=new e(-.6,.55,.58).normalize(),a=new r(.3,.76),o=.2;function s(e){let r=new n;return typeof e==`number`?r.setHex(e,t):r.setStyle(e,t)}export{s as i,o as n,i as r,a as t};
