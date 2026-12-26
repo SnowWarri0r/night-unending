@@ -2,6 +2,46 @@ var e=`# The update notes players read (the main menu's Updates), one block on t
 # Only what a player sees or can use: what can be done now, what used to be broken. No code, no figures of ours.
 # ## version | date | title, then + new, * better, - fixed
 # Append " || " and a touch version where the controls differ.
+## 0.7.85 | 2026-12-26 | Daytime rest goes by faster
+* Rest by the fire in the day and time goes by faster. With friends, everyone has to sit down.
+* Taking a task and handing one in have new sounds.
+* Things your car knocks down go away after a while. Bins stay, and you can still search them.
+* Changing guns is smoother, most of all on slower devices.
+- Your view now turns to the ladder when you climb. Going down, it used to stay facing out.
+## 0.7.84 | 2026-12-26 | Saves when you leave
+* Leave the game at camp by day and it saves by itself. Next time the clock goes on from there.
+* Zombies can now smash the furniture and statues you put up, so they no longer block a door for good. Stand by a damaged one to mend it with materials.
+* Being saved by the doctor never costs more than $200.
+* In first person you no longer reach things behind you. In third person you can reach things beside you.
+* Driving across the city is smoother, most of all on older computers.
+* The background on the main menu changes faster when you pick another map.
+* Cursed things now say what they do: once on, they stay on, and your curse goes up. Leave an offering at a roadside shrine to bring it down.
+- Supply drops sometimes landed inside buildings, where you could not see or search them. They now land outside, and are marked once they are down.
+- A supply drop not yet emptied was gone after loading a save. It now stays where it was.
+## 0.7.83 | 2026-12-25 | A new opening, a bigger store
++ The opening is new. You see how you went down, who saved you, and what to do next.
++ The first time you meet things like a rescue, a night watch or a car, a card tells you what to do. Read them again in the help, under How it works.
++ Your car can knock over more things: bins, drums, benches, fences and hedges.
+* The store starts with 60 slots and grows to 180. Medicine, food and rounds take far fewer of them.
+* Armour no longer vanishes when it breaks. Mend it at the workbench.
+* The workbench has a new layout, with armour and gun repairs first.
+* The sniper rifle hits harder, and one shot goes through more zombies.
+* What you owe the doctor is no longer taken from your cash. Pay her at the clinic when you like. She has no new jobs for you until you do.
+* The end-of-run screen has a new layout. On a phone it all fits without scrolling.
+## 0.7.82 | 2026-12-25 | Easier picks on phones
+* On a phone, when you find a pick of three, each one's name and effect now show at once. No need to press and hold first.
+## 0.7.81 | 2026-12-25 | The game opens again
+- Saving with a companion holding certain guns could keep the game from opening. Fixed. Your saves are still there.
+* On an older computer that runs slowly, the game now keeps lowering the quality until it helps.
+* The words, sounds and buzz for kills in a row are gone.
+## 0.7.80 | 2026-12-25 | Companions get back up
++ A companion who goes down gets up alone after 20 seconds, if no zombies are near. You can still help them up.
+* Only the second time in a day keeps them down till dawn. Once up, they stand guard again that night.
+* The picture no longer stops for a moment when the game lowers its quality by itself.
+* The picture is smoother in town and when a big crowd is around you.
+## 0.7.79 | 2026-12-25 | Freeze near cars fixed
+- In the last version the picture froze when you came near some cars.
+- In the last version some boxes could not be searched.
 ## 0.7.78 | 2026-12-25 | Wake up loaded
 + When you wake after going down, the guns you carry are fully loaded. Your pack still lies where you fell.
 + When a car you upgraded blows up, half the upgrade materials and parts drop by the wreck.
