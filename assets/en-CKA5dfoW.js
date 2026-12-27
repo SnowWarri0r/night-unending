@@ -2,6 +2,43 @@ var e=`# The update notes players read (the main menu's Updates), one block on t
 # Only what a player sees or can use: what can be done now, what used to be broken. No code, no figures of ours.
 # ## version | date | title, then + new, * better, - fixed
 # Append " || " and a touch version where the controls differ.
+## 0.7.90 | 2026-12-27 | Faster loading
+* Starting a new run takes about 40% less time to load. Joining a friend's room should be faster too.
+* Daybreak and new kinds of zombies cause less stutter.
+## 0.7.89 | 2026-12-27 | Turret guns survive the car
+* When a modified car blows up, the guns on its turrets drop beside it.
+* The rounds left in them drop too.
+## 0.7.88 | 2026-12-27 | Broken turrets leave parts behind
++ A turret that gets destroyed drops half its materials. So does a steel plate knocked off your car.
++ When a car you built on blows up, the things on it drop half their materials too.
+* Your first switch from the top view to third or first person no longer stutters as much.
+## 0.7.87 | 2026-12-27 | Roadside stops come alive
++ Slot machines, the blood van and other roadside stops now have their own scenes. You see what you won or lost right away.
+* The moment day breaks no longer stutters as much.
+* Walking, driving and fighting hordes run smoother.
+- If you took down a barricade and built one far away, the new one could block you without being seen. It now shows up.
+## 0.7.86 | 2026-12-26 | Easier to get back up
+* When the doctor saves you, the night you missed no longer makes the zombies stronger.
+* That night no longer counts against the pack you dropped, so it does not vanish sooner.
+* The zombies near the clinic are gone when you wake up there.
+* Big hordes at night and driving run smoother.
+- The marker used to vanish once you entered a boss's area. It now leads you all the way to the lair.
+## 0.7.85 | 2026-12-26 | Daytime rest goes by faster
+* Rest by the fire in the day and time goes by faster. With friends, everyone has to sit down.
+* Taking a task and handing one in have new sounds.
+* Things your car knocks down go away after a while. Bins stay, and you can still search them.
+* Changing guns is smoother, most of all on slower devices.
+- Your view now turns to the ladder when you climb. Going down, it used to stay facing out.
+## 0.7.84 | 2026-12-26 | Saves when you leave
+* Leave the game at camp by day and it saves by itself. Next time the clock goes on from there.
+* Zombies can now smash the furniture and statues you put up, so they no longer block a door for good. Stand by a damaged one to mend it with materials.
+* Being saved by the doctor never costs more than $200.
+* In first person you no longer reach things behind you. In third person you can reach things beside you.
+* Driving across the city is smoother, most of all on older computers.
+* The background on the main menu changes faster when you pick another map.
+* Cursed things now say what they do: once on, they stay on, and your curse goes up. Leave an offering at a roadside shrine to bring it down.
+- Supply drops sometimes landed inside buildings, where you could not see or search them. They now land outside, and are marked once they are down.
+- A supply drop not yet emptied was gone after loading a save. It now stays where it was.
 ## 0.7.83 | 2026-12-25 | A new opening, a bigger store
 + The opening is new. You see how you went down, who saved you, and what to do next.
 + The first time you meet things like a rescue, a night watch or a car, a card tells you what to do. Read them again in the help, under How it works.
