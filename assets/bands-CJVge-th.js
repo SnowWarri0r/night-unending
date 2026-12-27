@@ -1,0 +1,1 @@
+import{Dt as e,Lr as t,Rr as n,v as r}from"./three.core-CweNoFdL.js";var i=new n(-.6,.55,.58).normalize(),a=new t(.3,.76),o=.2;function s(t){let n=new r;return typeof t==`number`?n.setHex(t,e):n.setStyle(t,e)}export{s as i,o as n,i as r,a as t};
